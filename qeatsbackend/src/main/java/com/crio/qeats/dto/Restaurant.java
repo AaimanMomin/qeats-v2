@@ -7,14 +7,13 @@
 
 package com.crio.qeats.dto;
 
-import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
-import java.util.ArrayList;
+
 import java.util.List;
-import javax.validation.constraints.NotNull;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+
 
 // TODO: CRIO_TASK_MODULE_SERIALIZATION
 //  Implement Restaurant class.
@@ -39,32 +38,32 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 public class Restaurant {
 
-    @JsonProperty("restaurantId")
-    private String restaurantId;
+  @JsonProperty("restaurantId")
+  private String restaurantId;
 
-    @JsonProperty("name")
-    private String name;
+  @JsonProperty("name")
+  private String name;
 
-    @JsonProperty("city")
-    private String city;
+  @JsonProperty("city")
+  private String city;
 
-    @JsonProperty("imageUrl")
-    private String imageUrl;
+  @JsonProperty("imageUrl")
+  private String imageUrl;
 
-    @JsonProperty("latitude")
-    private double latitude;
+  @JsonProperty("latitude")
+  private double latitude;
 
-    @JsonProperty("longitude")
-    private double longitude;
+  @JsonProperty("longitude")
+  private double longitude;
 
-    @JsonProperty("opensAt")
-    private String opensAt;
+  @JsonProperty("opensAt")
+  private String opensAt;
 
-    @JsonProperty("closesAt")
-    private String closesAt;
+  @JsonProperty("closesAt")
+  private String closesAt;
 
-    @JsonProperty("attributes")
-    private List<String> attributes;
+  @JsonProperty("attributes")
+  private List<String> attributes;
 
 }
 
