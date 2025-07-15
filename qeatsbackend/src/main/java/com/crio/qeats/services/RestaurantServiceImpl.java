@@ -43,9 +43,9 @@ public class RestaurantServiceImpl implements RestaurantService {
     Double longitude = getRestaurantsRequest.getLongitude();
     Double servingRadius;
 
-    if((currentTime.isAfter(LocalTime.of(07,59)) && currentTime.isBefore(LocalTime.of(10, 0))) ||
-      (currentTime.isAfter(LocalTime.of(12,59)) && currentTime.isBefore(LocalTime.of(14, 0))) ||
-      (currentTime.isAfter(LocalTime.of(18,59)) && currentTime.isBefore(LocalTime.of(21, 0))) 
+    if((currentTime.isAfter(LocalTime.of(07,59)) && currentTime.isBefore(LocalTime.of(10, 01))) ||
+      (currentTime.isAfter(LocalTime.of(12,59)) && currentTime.isBefore(LocalTime.of(14, 01))) ||
+      (currentTime.isAfter(LocalTime.of(18,59)) && currentTime.isBefore(LocalTime.of(21, 01))) 
     ){
       servingRadius = peakHoursServingRadiusInKms;
     }else{

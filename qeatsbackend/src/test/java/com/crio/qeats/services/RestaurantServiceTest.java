@@ -75,25 +75,17 @@ class RestaurantServiceTest {
         .findAllRestaurantsCloseBy(new GetRestaurantsRequest(20.0, 30.0),
             timeOfService); //LocalTime.of(19,00));
 
-    assertEquals(2, allRestaurantsCloseBy.getRestaurants().size());
-    assertEquals("11", allRestaurantsCloseBy.getRestaurants().get(0).getRestaurantId());
-    assertEquals("12", allRestaurantsCloseBy.getRestaurants().get(1).getRestaurantId());
+    assertEquals(restaurants.size(), allRestaurantsCloseBy.getRestaurants().size());
+    for(int i = 0; i < restaurants.size(); i ++){
+    assertEquals(restaurants.get(i).getRestaurantId(), allRestaurantsCloseBy.getRestaurants().get(i).getRestaurantId());
+    }
 
-    // ArgumentCaptor<Double> servingRadiusInKms = ArgumentCaptor.forClass(Double.class);
-    // verify(restaurantRepositoryServiceMock, times(1))
-    //     .findAllRestaurantsCloseBy(any(Double.class), any(Double.class), any(LocalTime.class),
-    //         servingRadiusInKms.capture());
-    // return servingRadiusInKms.getValue().toString();
-
-    ArgumentCaptor<Double> latCaptor = ArgumentCaptor.forClass(Double.class);
-    ArgumentCaptor<Double> lonCaptor = ArgumentCaptor.forClass(Double.class);
-    ArgumentCaptor<LocalTime> timeCaptor = ArgumentCaptor.forClass(LocalTime.class);
-    ArgumentCaptor<Double> radiusCaptor = ArgumentCaptor.forClass(Double.class);
-
+    ArgumentCaptor<Double> servingRadiusInKms = ArgumentCaptor.forClass(Double.class);
     verify(restaurantRepositoryServiceMock, times(1))
-      .findAllRestaurantsCloseBy(latCaptor.capture(), lonCaptor.capture(), timeCaptor.capture(), radiusCaptor.capture());
+        .findAllRestaurantsCloseBy(any(Double.class), any(Double.class), any(LocalTime.class),
+            servingRadiusInKms.capture());
+    return servingRadiusInKms.getValue().toString();
 
-    return radiusCaptor.getValue().toString();
   }
 
   @Test
@@ -101,7 +93,20 @@ class RestaurantServiceTest {
     assertEquals(getServingRadius(loadRestaurantsDuringPeakHours(), LocalTime.of(19, 0)), "3.0");
   }
 
+  @Test
+  void peakHourServingRadiusOf3KmsAt2Pm() throws IOException{
+    assertEquals(getServingRadius(loadRestaurantsDuringPeakHours(), LocalTime.of(14, 0)), "3.0");
+  }
 
+  @Test
+  void peakHourServingRadiusOf3KmsAt9Pm() throws IOException{
+    assertEquals(getServingRadius(loadRestaurantsDuringPeakHours(), LocalTime.of(21, 0)), "3.0");
+  }
+
+  @Test
+  void peakHourServingRadiusOf3KmsAt10Am() throws IOException{
+    assertEquals(getServingRadius(loadRestaurantsDuringPeakHours(), LocalTime.of(10, 0)), "3.0");
+  }
   @Test
   void normalHourServingRadiusIs5Kms() throws IOException {
 
