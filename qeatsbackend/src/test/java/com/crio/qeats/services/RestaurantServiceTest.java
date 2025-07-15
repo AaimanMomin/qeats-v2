@@ -39,12 +39,6 @@ import org.springframework.boot.test.mock.mockito.MockBean;
 import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.ActiveProfiles;
 
-// TODO: CRIO_TASK_MODULE_RESTAURANTSAPI
-//  Pass all the RestaurantService test cases.
-// Contains necessary test cases that check for implementation correctness.
-// Objectives:
-// 1. Make modifications to the tests if necessary so that all test cases pass
-// 2. Test RestaurantService Api by mocking RestaurantRepositoryService.
 
 @SpringBootTest(classes = {QEatsApplication.class})
 @MockitoSettings(strictness = Strictness.STRICT_STUBS)
@@ -126,11 +120,13 @@ class RestaurantServiceTest {
     .findAllRestaurantsCloseBy(new GetRestaurantsRequest(20.0, 30.0),
         LocalTime.of(11,00));
     
-      assertEquals(4, response.getRestaurants().size());
-      assertEquals("10", response.getRestaurants().get(0).getRestaurantId());
-      assertEquals("11", response.getRestaurants().get(1).getRestaurantId());
-      assertEquals("12", response.getRestaurants().get(2).getRestaurantId());
-      assertEquals("13", response.getRestaurants().get(3).getRestaurantId());
+      assertEquals(restaurants.size(), response.getRestaurants().size());
+      for(int i = 0; i < restaurants.size(); i++){
+        assertEquals(restaurants.get(i).getRestaurantId(), response.getRestaurants().get(i).getRestaurantId());
+      }
+      // assertEquals("11", response.getRestaurants().get(1).getRestaurantId());
+      // assertEquals("12", response.getRestaurants().get(2).getRestaurantId());
+      // assertEquals("13", response.getRestaurants().get(3).getRestaurantId());
         
 
     ArgumentCaptor<Double> radiusCaptor = ArgumentCaptor.forClass(Double.class);
