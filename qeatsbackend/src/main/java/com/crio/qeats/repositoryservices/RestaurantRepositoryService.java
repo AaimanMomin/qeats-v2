@@ -28,6 +28,9 @@ public interface RestaurantRepositoryService {
   List<Restaurant> findAllRestaurantsCloseBy(Double latitude, Double longitude,
       LocalTime currentTime, Double servingRadiusInKms);
 
+  List<Restaurant> findRestaurantsByNameOrAttributes(double d, double e, LocalTime of,
+        String searchQuery);
+
 }
 
 
